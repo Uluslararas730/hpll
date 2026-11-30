@@ -1,0 +1,45 @@
+[
+  {
+    "rank": 1,
+    "name": "Tppllife",
+    "creator": "Servax",
+    "tps": "135.000",
+    "cps": "67.500",
+    "length": "10^36036 years",
+    "id": "12345678"
+  },
+  {
+    "rank": 2,
+    "name": "Frame Eater",
+    "creator": "Nova",
+    "tps": "10000",
+    "cps": "5000",
+    "length": "4 hours",
+    "id": "23456789"
+  },
+  {
+    "rank": 3,
+    "name": "Zero Tick",
+    "creator": "Kairo",
+    "tps": "2400",
+    "cps": "1200",
+    "length": "31 minutes"
+  },
+  {
+    "rank": 4,
+    "name": "Glass Cannon",
+    "creator": "Mirel",
+    "tps": "960",
+    "cps": "480",
+    "length": "2 minutes 40 seconds",
+    "id": "34567890"
+  },
+  {
+    "rank": 5,
+    "name": "Last Frame Standing",
+    "creator": "Vexa",
+    "tps": "360",
+    "cps": "180",
+    "length": "55 seconds"
+  }
+]
