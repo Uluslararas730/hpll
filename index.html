@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPLL – Hardest Humanly Possible Levels List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&family=Chivo+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a1a;--panel:#161330;--line:#2a2552;--text:#ece9ff;--dim:#9a94c8;--cyan:#27e3e3;--pink:#ff3f98;--gold:#ffd23f}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Rubik,system-ui,sans-serif;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at top,rgba(12,10,26,.55),var(--bg) 75%);z-index:-1}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header{padding:40px 0 20px}
+h1{margin:0;font-weight:800;font-size:clamp(2.6rem,10vw,4.6rem);line-height:1;letter-spacing:-.02em}
+h1 span{color:var(--cyan)}
+.sub{color:var(--dim);margin:10px 0 0;max-width:46ch}
+nav{display:flex;gap:6px;margin:24px 0;border-bottom:2px solid var(--line);overflow-x:auto}
+nav button{background:none;border:0;color:var(--dim);font:500 1rem Rubik,sans-serif;padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--pink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab{display:none}.tab.on{display:block}
+#q{width:100%;padding:14px 16px;background:var(--panel);border:2px solid var(--line);border-radius:8px;color:var(--text);font:1rem Rubik,sans-serif}
+#q:focus{border-color:var(--cyan)}
+.count{color:var(--dim);font-size:.9rem;margin:10px 2px 16px}
+.card{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--cyan);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.card.r1{border-left-color:var(--gold)}.card.r2,.card.r3{border-left-color:var(--pink)}
+.rank{grid-row:span 3;font-weight:800;font-size:2.2rem;line-height:1;min-width:2.6ch;color:var(--cyan)}
+.r1 .rank{color:var(--gold)}.r2 .rank,.r3 .rank{color:var(--pink)}
+.name{font-weight:800;font-size:1.3rem;line-height:1.2;word-break:break-word}
+.by{color:var(--dim)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .92rem 'Chivo Mono',monospace;margin-top:6px}
+.stats b{color:var(--dim);font-weight:500}
+.copy{justify-self:start;margin-top:8px;background:transparent;border:2px solid var(--cyan);color:var(--cyan);border-radius:6px;padding:6px 12px;font:500 .85rem Rubik,sans-serif;cursor:pointer}
+.copy:hover,.copy.done{background:var(--cyan);color:var(--bg)}
+.empty,.err{padding:24px;border:2px dashed var(--line);border-radius:8px;color:var(--dim)}
+.err{border-color:var(--pink);color:var(--text)}
+.doc h2{font-size:1.25rem;margin:32px 0 8px;color:var(--cyan)}
+.doc p,.doc li{max-width:68ch}
+.doc li{margin-bottom:10px}
+.doc li strong{color:var(--text)}
+pre{background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font:500 .85rem 'Chivo Mono',monospace;white-space:pre-wrap}
+.doc .copy{margin:0 0 20px}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--cyan)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>HP<span>LL</span></h1>
+ <p class="sub">Hardest Humanly Possible Levels List. Original levels a human can genuinely bot or TAS.</p>
+</header>
+<nav role="tablist">
+ <button role="tab" aria-selected="true" data-tab="list">Main List</button>
+ <button role="tab" aria-selected="false" data-tab="rules">Rules &amp; Info</button>
+ <button role="tab" aria-selected="false" data-tab="submit">Submit a Level</button>
+</nav>
+
+<section id="list" class="tab on">
+ <input id="q" type="search" placeholder="Search by level name or creator" aria-label="Search levels" autocomplete="off">
+ <div class="count" id="count" aria-live="polite"></div>
+ <div id="cards"></div>
+</section>
+
+<section id="rules" class="tab doc">
+<p>The Hardest Humanly Possible Levels List (HPLL) is a custom Geometry Dash levels list concept created for your collaboration team. It is designed to rank the hardest levels that a human can legitimately program a bot or Tool-Assisted Speedrun (TAS) to beat, bridging the gap between standard Demonlists and purely theoretical lists like the TPLL.</p>
+<h2>Core purpose and identity</h2>
+<p>Unlike lists that rank existing levels across the game's history, the HPLL focuses on exclusive, original levels built specifically for the list by your team and future submitters. It strips away the bloat and unplayable lag found on many traditional impossible lists while keeping the difficulty ceiling completely open.</p>
+<h2>Official HPLL ruleset</h2>
+<ol>
+<li><strong>Humanly Bottable / TAS-Possible Only:</strong> Every level on the list must be physically possible for a human creator to route, program, and complete using a bot or TAS (such as xdBot or zBot). Abstract, infinite-year, or non-humanly-programmable theoretical levels are excluded.</li>
+<li><strong>No Noclip Allowed:</strong> All verification runs and showcases must be 100% legitimate. Noclip, ignore-damage, or hitbox-bypass hacks are strictly banned.</li>
+<li><strong>No CPS, TPS, or Length Limits:</strong> There are no restrictions on clicks per second (CPS), physics tick rates (TPS/FPS, such as 240 TPS or 10,000 TPS), or how long a level lasts, as long as a human can genuinely bot or TAS the inputs cleanly.</li>
+<li><strong>Mandatory LDM Time-Counter Removal:</strong> Every level must include a Low Detail Mode (LDM) toggle or copy where all time counters, FPS/TPS displays, and timer triggers are completely deleted to prevent lag and visual clutter. No LDM length or CPS/TPS restrictions apply.</li>
+<li><strong>Deterministic Gameplay Over Pure RNG:</strong> Levels cannot rely on near-zero-probability Random triggers (luck-based RNG gates) to artificially block completion; the gameplay must be deterministic so a human bot can reliably clear it.</li>
+<li><strong>Built for the List:</strong> Levels must be created specifically for the HPLL (or submitted directly by their creators) alongside an unedited showcase video with audible or visible bot inputs and the Level ID.</li>
+</ol>
+<h2>How levels are ranked</h2>
+<p>Levels are ordered from hardest to easiest based on overall difficulty, taking into account frame-perfect density, required physics precision (TPS), click-speed bursts (CPS), and consistency across the level's duration.</p>
+</section>
+
+<section id="submit" class="tab doc">
+<p>Before sending a level, check it against the ruleset. A submission needs:</p>
+<ul>
+<li>The level ID</li>
+<li>An unedited showcase video with audible or visible bot inputs</li>
+<li>An LDM copy or toggle with all time counters, FPS/TPS displays and timer triggers deleted</li>
+<li>The TPS, CPS and length of a full completion</li>
+</ul>
+<p>Copy this template, fill it in, and send the details directly to the HPLL list team.</p>
+<button class="copy" id="tpl">Copy submission template</button>
+<pre id="tplText">Level name:
+Creator:
+Level ID:
+Showcase video link:
+TPS:
+CPS:
+Length:
+LDM included (yes/no):
+Bot or TAS used:</pre>
+</section>
+</div>
+
+<script>
+const KEYS=/\b(Rank|Name|Creator|TPS|CPS|Length|ID):/gi;
+const $=s=>document.querySelector(s);
+let levels=[];
+
+function parseLine(line){
+  const parts=line.trim().split(KEYS), d={};
+  for(let i=1;i<parts.length-1;i+=2) d[parts[i].toLowerCase()]=parts[i+1].trim();
+  if(!/^\d+$/.test(d.rank||'')||!d.name) return null;
+  return {rank:+d.rank,name:d.name,creator:d.creator||'Unknown',tps:d.tps||'?',cps:d.cps||'?',length:d.length||'?',id:d.id||''};
+}
+function parseText(t){
+  return t.split(/\r?\n/).filter(l=>l.trim()&&!l.trim().startsWith('#')).map(parseLine).filter(Boolean);
+}
+async function load(){
+  try{
+    const r=await fetch('rankings.txt?'+Date.now()); if(!r.ok) throw 0;
+    levels=parseText(await r.text()); if(!levels.length) throw 0;
+  }catch(e){
+    try{
+      const r=await fetch('levels.json?'+Date.now()); if(!r.ok) throw 0;
+      levels=(await r.json()).map(l=>({id:'',...l,rank:+l.rank}));
+    }catch(e2){
+      $('#cards').innerHTML='<div class="err">Could not load the list. If you opened this file directly from your device, publish it on GitHub Pages instead; browsers block loading rankings.txt from local files.</div>';
+      return;
+    }
+  }
+  levels.sort((a,b)=>a.rank-b.rank);
+  render();
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  const shown=levels.filter(l=>!q||l.name.toLowerCase().includes(q)||l.creator.toLowerCase().includes(q));
+  $('#count').textContent=q?`${shown.length} of ${levels.length} levels`:`${levels.length} levels`;
+  $('#cards').innerHTML=shown.length?shown.map(l=>`
+   <article class="card ${l.rank<=3?'r'+l.rank:''}">
+    <div class="rank">#${l.rank}</div>
+    <div><div class="name">${esc(l.name)}</div><div class="by">by ${esc(l.creator)}</div></div>
+    <div class="stats"><span><b>TPS</b> ${esc(l.tps)}</span><span><b>CPS</b> ${esc(l.cps)}</span><span><b>Length</b> ${esc(l.length)}</span></div>
+    ${l.id?`<button class="copy" data-id="${esc(l.id)}">Copy ID ${esc(l.id)}</button>`:''}
+   </article>`).join(''):'<div class="empty">No levels match that search. Try a creator name or part of a level name.</div>';
+}
+async function copyText(btn,text,label){
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();
+  }
+  const old=btn.textContent;btn.textContent=label;btn.classList.add('done');
+  setTimeout(()=>{btn.textContent=old;btn.classList.remove('done')},1400);
+}
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)copyText(b,b.dataset.id,'Copied')});
+$('#tpl').addEventListener('click',e=>copyText(e.currentTarget,$('#tplText').textContent,'Copied'));
+$('#q').addEventListener('input',render);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.tab));
+}));
+load();
+</script>
+</body>
+</html>
