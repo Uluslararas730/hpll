@@ -1,4 +1,4 @@
-Rank:1 Name:Tppllife Creator:Servax TPS:135.000 CPS:67.500 Length:10^36036 years ID:12345678
+Rank:1 Name:Tppllife Creator:Servax TPS:135.000 CPS:67.500 Length:10^36036 years ID:None
 Rank:2 Name:Frame Eater Creator:Nova TPS:10000 CPS:5000 Length:4 hours ID:23456789
 Rank:3 Name:Zero Tick Creator:Kairo TPS:2400 CPS:1200 Length:31 minutes
 Rank:4 Name:Glass Cannon Creator:Mirel TPS:960 CPS:480 Length:2 minutes 40 seconds ID:34567890
